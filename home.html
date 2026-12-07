@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Visa Guide - Home</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            color: #333;
+        }
+
+
+
+        nav {
+            background: #336392;
+            padding: 18px 40px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+
+        
+
+        .hero {
+            text-align: center;
+            padding: 70px 20px 40px;
+        }
+
+        .hero h1 {
+            color: #336392;
+            font-size: 42px;
+            margin-bottom: 10px;
+
+            animation: fadeDown 1s ease;
+        }
+
+        .hero p {
+            color: #666;
+            font-size: 18px;
+
+            animation: fadeUp 1s ease;
+        }
+
+
+        /* CARDS */
+
+        .cards-container {
+            max-width: 1100px;
+
+            margin: 30px auto 80px;
+
+            padding: 20px;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 25px;
+        }
+
+
+        .card {
+            background: white;
+
+            border-radius: 18px;
+
+            padding: 35px 20px;
+
+            text-align: center;
+
+            box-shadow:
+                0 5px 20px rgba(0,0,0,0.1);
+
+            cursor: pointer;
+
+            transition:
+                transform 0.4s ease,
+                box-shadow 0.4s ease;
+
+            animation: cardAppear 0.8s ease forwards;
+
+            opacity: 0;
+        }
+
+
+        .card:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        .card:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+
+        .card:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        .card:nth-child(4) {
+            animation-delay: 0.8s;
+        }
+
+
+        .card:hover {
+            transform:
+                translateY(-12px)
+                scale(1.03);
+
+            box-shadow:
+                0 15px 35px rgba(0,0,0,0.2);
+        }
+
+
+        /* FLAG */
+
+        .flag {
+            font-size: 60px;
+
+            margin-bottom: 15px;
+
+            transition:
+                transform 0.4s ease;
+        }
+
+
+        .card:hover .flag {
+            transform:
+                scale(1.2)
+                rotate(5deg);
+        }
+
+
+        .card h2 {
+            color: #336392;
+
+            margin: 10px 0;
+        }
+
+
+        .card p {
+            color: #666;
+
+            line-height: 1.5;
+
+            font-size: 14px;
+        }
+
+
+        .card button {
+            margin-top: 15px;
+
+            padding: 10px 22px;
+
+            background: #336392;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 25px;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+
+        .card button:hover {
+            background: #234b70;
+        }
+
+
+        /* FOOTER */
+
+        footer {
+            background: #336392;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 20px;
+        }
+
+
+        @keyframes fadeDown {
+
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+
+        @keyframes fadeUp {
+
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+
+        @keyframes cardAppear {
+
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+
+        
+
+        @media (max-width: 800px) {
+
+            .cards-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 500px) {
+
+            nav {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+
+    <nav>
+
+        <div class="logo">
+            Visa Guide
+        </div>
+
+        <div class="nav-links">
+
+            <a href="home.html">
+                Home
+            </a>
+
+            <a href="#about">
+                About
+            </a>
+
+            <a href="#" onclick="logout()">
+                Logout
+            </a>
+
+        </div>
+
+    </nav>
+
+
+
+    
+
+    <section class="hero">
+
+        <h1>
+            Choose Your Visa
+        </h1>
+
+        <p>
+            Explore visa information and documentation guidance
+        </p>
+
+    </section>
+
+
+
+
+    <div class="cards-container">
+
+
+        
+
+        <div class="card">
+
+            <div class="flag">
+                🇬🇧
+            </div>
+
+            <h2>
+                UK Visa
+            </h2>
+
+            <p>
+                Get guidance for UK visitor
+                and business visa applications.
+            </p>
+
+            <button onclick="visaMessage('UK')">
+                Explore
+            </button>
+
+        </div>
+
+
+
+       
+
+        <div class="card">
+
+            <div class="flag">
+                🇺🇸
+            </div>
+
+            <h2>
+                USA Visa
+            </h2>
+
+            <p>
+                Guidance for USA visitor
+                and business visa applications.
+            </p>
+
+            <button onclick="visaMessage('USA')">
+                Explore
+            </button>
+
+        </div>
+
+
+
+        
+
+        <div class="card">
+
+            <div class="flag">
+                🇳🇿
+            </div>
+
+            <h2>
+                New Zealand Visa
+            </h2>
+
+            <p>
+                Assistance with visitor
+                and business visa documentation.
+            </p>
+
+            <button onclick="visaMessage('New Zealand')">
+                Explore
+            </button>
+
+        </div>
+
+
+
+        
+
+        <div class="card">
+
+            <div class="flag">
+                🇨🇦
+            </div>
+
+            <h2>
+                Canada Visa
+            </h2>
+
+            <p>
+                Get guidance for Canada visitor
+                and business visa applications.
+            </p>
+
+            <button onclick="visaMessage('Canada')">
+                Explore
+            </button>
+
+        </div>
+
+
+    </div>
+
+
+
+   
+
+    <section
+        id="about"
+        style="
+            background:white;
+            padding:60px 20px;
+            text-align:center;
+        "
+    >
+
+        <h2 style="color:#336392;">
+            About Visa Guide
+        </h2>
+
+        <p
+            style="
+                max-width:700px;
+                margin:auto;
+                line-height:1.7;
+                color:#666;
+            "
+        >
+            Visa Guide provides simple guidance for travellers
+            preparing their visa documentation and applications.
+            Our goal is to make the visa process easier to understand.
+        </p>
+
+    </section>
+
+
+
+   
+
+
+
+    <script>
+
+
+
+        function visaMessage(country) {
+
+            alert(
+                "You selected " +
+                country +
+                " Visa."
+            );
+
+        }
+
+
+       
+ 
+        function logout() {
+
+            localStorage.removeItem(
+                "isLoggedIn"
+            );
+
+            window.location.href =
+                "index.html";
+
+        }
+
+
+       
+
+        if (
+            localStorage.getItem("isLoggedIn")
+            !== "true"
+        ) {
+
+            window.location.href =
+                "index.html";
+
+        }
+
+
+function visaMessage(country) {
+
+    const contacts = {
+        "UK": {
+            phone: "+91 98765 43210",
+            email: "ukvisa@example.com"
+        },
+        "USA": {
+            phone: "+91 98765 43211",
+            email: "usvisa@example.com"
+        },
+        "New Zealand": {
+            phone: "+91 98765 43212",
+            email: "nzvisa@example.com"
+        },
+        "Canada": {
+            phone: "+91 98765 43213",
+            email: "canadavisa@example.com"
+        }
+    };
+
+    const contact = contacts[country];
+
+    alert(
+        country + " Visa\n\n" +
+        "Contact Information\n" +
+        "-------------------------\n" +
+        "Phone: " + contact.phone + "\n" +
+        "Email: " + contact.email
+    );
+
+}
+
+
+function logout() {
+
+    localStorage.removeItem("isLoggedIn");
+
+    window.location.href = "index.html";
+
+}
+
+
+if (
+    localStorage.getItem("isLoggedIn") !== "true"
+) {
+
+    window.location.href = "index.html";
+
+}
+
+
+
+    </script>
+
+
+</body>
+
+</html>

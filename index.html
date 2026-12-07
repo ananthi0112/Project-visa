@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Visa Guide</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+
+            min-height: 100vh;
+
+            background-image:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.4),
+                    rgba(0, 0, 0, 0.4)
+                ),
+                url("Screenshot 2026-09-21 at 9.00.35 PM.png");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            flex-direction: column;
+        }
+
+
+        /* HEADER */
+
+        header {
+            background-color: #336392;
+            color: white;
+
+            padding: 20px;
+
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+
+        /* LOGIN BOX */
+
+        .container {
+            width: 360px;
+
+            margin: auto;
+
+            background-color: white;
+
+            padding: 30px;
+
+            border-radius: 15px;
+
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+        }
+
+
+        h2 {
+            text-align: center;
+
+            color: #336392;
+
+            margin-bottom: 25px;
+        }
+
+
+        /* INPUTS */
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+
+            margin-bottom: 6px;
+
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+
+            padding: 11px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 6px;
+
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: none;
+
+            border-color: #336392;
+        }
+
+
+        /* BUTTON */
+
+        button {
+            width: 100%;
+
+            padding: 12px;
+
+            margin-top: 10px;
+
+            background-color: #336392;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 25px;
+
+            font-size: 16px;
+
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #234b70;
+        }
+
+
+        /* ERROR */
+
+        .error {
+            color: red;
+
+            font-size: 13px;
+
+            margin-top: 5px;
+        }
+
+
+        /* SWITCH */
+
+        .switch {
+            text-align: center;
+
+            margin-top: 20px;
+
+            font-size: 14px;
+        }
+
+        .switch a {
+            color: #336392;
+
+            font-weight: bold;
+
+            text-decoration: none;
+
+            cursor: pointer;
+        }
+
+        .switch a:hover {
+            text-decoration: underline;
+        }
+
+
+        /* HIDE SIGNUP */
+
+        #signupForm {
+            display: none;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- HEADER -->
+
+    <header>
+
+        <h1>
+            Welcome to Visa Guide
+        </h1>
+
+    </header>
+
+
+    <!-- FORM CONTAINER -->
+
+    <div class="container">
+
+
+        <!-- LOGIN -->
+
+        <form id="loginForm">
+
+            <h2>
+                Login
+            </h2>
+
+
+            <div class="form-group">
+
+                <label>
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="Enter your email"
+                >
+
+                <div
+                    id="loginEmailError"
+                    class="error">
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Enter your password"
+                >
+
+                <div
+                    id="loginPasswordError"
+                    class="error">
+                </div>
+
+            </div>
+
+
+            <button type="submit">
+                Login
+            </button>
+
+
+            <div class="switch">
+
+                Don't have an account?
+
+                <a onclick="showSignup()">
+                    Sign In
+                </a>
+
+            </div>
+
+        </form>
+
+
+
+        <!-- SIGN IN -->
+
+        <form id="signupForm">
+
+            <h2>
+                Sign In
+            </h2>
+
+
+            <div class="form-group">
+
+                <label>
+                    Name
+                </label>
+
+                <input
+                    type="text"
+                    id="signupName"
+                    placeholder="Enter your name"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    id="signupEmail"
+                    placeholder="Enter your email"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="signupPassword"
+                    placeholder="Create a password"
+                >
+
+            </div>
+
+
+            <button type="submit">
+                Sign In
+            </button>
+
+
+            <div class="switch">
+
+                Already have an account?
+
+                <a onclick="showLogin()">
+                    Login
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+
+    <script>
+
+
+        /* SHOW SIGN IN */
+
+        function showSignup() {
+
+            document.getElementById("loginForm").style.display =
+                "none";
+
+            document.getElementById("signupForm").style.display =
+                "block";
+
+        }
+
+
+        /* SHOW LOGIN */
+
+        function showLogin() {
+
+            document.getElementById("signupForm").style.display =
+                "none";
+
+            document.getElementById("loginForm").style.display =
+                "block";
+
+        }
+
+
+        /* LOGIN */
+
+        document.getElementById("loginForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+
+            const email =
+                document.getElementById("loginEmail").value.trim();
+
+            const password =
+                document.getElementById("loginPassword").value;
+
+
+            document.getElementById("loginEmailError")
+                .textContent = "";
+
+            document.getElementById("loginPasswordError")
+                .textContent = "";
+
+
+            let valid = true;
+
+
+            if (email === "") {
+
+                document.getElementById("loginEmailError")
+                    .textContent =
+                    "Email is required";
+
+                valid = false;
+
+            }
+
+
+            if (password === "") {
+
+                document.getElementById("loginPasswordError")
+                    .textContent =
+                    "Password is required";
+
+                valid = false;
+
+            }
+
+
+            if (password.length > 0 && password.length < 6) {
+
+                document.getElementById("loginPasswordError")
+                    .textContent =
+                    "Password must contain at least 6 characters";
+
+                valid = false;
+
+            }
+
+
+            if (valid) {
+
+                localStorage.setItem(
+                    "isLoggedIn",
+                    "true"
+                );
+
+                window.location.href =
+                    "home.html";
+
+            }
+
+        });
+
+
+
+        /* SIGN IN */
+
+        document.getElementById("signupForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+
+            const name =
+                document.getElementById("signupName").value.trim();
+
+            const email =
+                document.getElementById("signupEmail").value.trim();
+
+            const password =
+                document.getElementById("signupPassword").value;
+
+
+            if (
+                name === "" ||
+                email === "" ||
+                password.length < 6
+            ) {
+
+                alert(
+                    "Please enter your name, valid email and a password with at least 6 characters."
+                );
+
+                return;
+
+            }
+
+
+            alert(
+                "Account created successfully!"
+            );
+
+
+            showLogin();
+
+        });
+
+
+    </script>
+
+
+</body>
+
+</html>
